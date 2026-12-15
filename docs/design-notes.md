@@ -18,7 +18,7 @@ Feasible. The TX-SR313 is a "dumb class" AVR (no network, no RS-232, no 12 V tri
    - **Announcement-while-standby case**: if the amp was in standby, the state machine wakes it with RI ON+input (single frame), plays the announcement, then returns it to **standby** (power-off code) — not "back to TV". The firmware must remember prior power state, not just input.
 5. **Switch-back memory**: ESPHome globals for current input + prior power state; the IR-line tap (item 3) keeps them in sync with manual remote use. Blind-control caveat: no feedback bus (RI is command-only).
 6. **Control placement (Sander's call, 14-12)**: ALL amp control on the ESP — RI transmit, input state machine, idle power-off timer, announcement reactions. HA is the announcement source only; music start/stop switching works with HA entirely down. ESP cannot read amp state back — CEC/RIHD is the only conceivable feedback path, unproven third-party on this model.
-7. **Volume**: fixed AVR volume; SendSpin client software volume 0–100 in MA. Never step-count volume [4].
+7. **Volume**: two layers (see docs/research/volume-and-state.md). Layer 1 — instant, absolute: SendSpin/MA software volume on the player (0–100 %) from HA or voice; the AVR master volume stays at a fixed reference. Layer 2 — physical AVR volume: **front-panel master-volume encoder injection** (the HT-RC430 of this same family has a digital quadrature knob [19]); RI volume is NOT usable — receivers ignore volume/mute codes sent *to* them over RI (those codes are outbound-only, documented across the onkyo-ri ecosystem [16][17]); no discrete IR volume codes exist on Onkyo [18].
 
 ## Power — the +5 V standby tap
 
