@@ -73,6 +73,30 @@ MA add-on ≥ 2.11.0b4 (beta channel), ESPHome ≥ 2026.3, Home Assistant.
 
 **Total spend: ≈ €35–45** including the logic analyser (AHCT125 excluded — already owned).
 
+## Shopping list — Variant B (original plan, without the SN74AHCT125N)
+
+Functionally identical; the two BSS138 boards take over RI, encoder, IR and rail, and a single 74AHCT1G04 gate covers S/PDIF.
+
+| Part | Qty | Purpose | ~€ |
+|---|---|---|---|
+| ESP32-WROVER-**IE** devkit (PSRAM, IPEX antenna) | 1 | player + control | 10–15 |
+| BSS138 4-ch bidirectional shifter board | **2** | RI drive, encoder A/B inject+read, IR in, rail in | 4 |
+| 74AHCT1G04 single gate (DIP/SOT) | 2 (1 spare) | S/PDIF buffer, TTL-input at 5 V | 1 |
+| S/PDIF network: 75 Ω ×2, 0.1 µF coupling cap, optional pulse transformer | 1 set | coax output spec-compliance | 2–5 |
+| Resistor kit (10 k/20 k/47 k/100 k/1 k) | 1 | dividers, pull-ups, series protection | 3 |
+| PTC polyfuse 500–750 mA | 1 | standby-tap protection | 0.5 |
+| Electrolytic 470–1000 µF / 16 V + 0.1 µF ceramics | 1 + few | bulk/local decoupling at tap | 1.5 |
+| 2N2222 + base resistors | 2 | alternative RI driver (open-collector) | 0.5 |
+| IPEX/u.FL → antenna pigtail | 1 | 2.4 GHz out of the metal chassis | 2–4 |
+| Perma-proto/protoboard + header strips | 1 | mount everything | 2–3 |
+| Silicone hookup wire 26–30 AWG, heatshrink | 1 set | internal wiring | 3 |
+| Right-angle USB cable routed to a rear vent | 1 | first flash, then OTA | 2 |
+| Logic analyser 8-ch ≥ 24 MHz + probes | 1 | VFD capture — required | 8–12 |
+
+Total ≈ **€40–50** including the analyser.
+
+**Variant choice:** pure parts-on-hand economics. Variant A (AHCT125 owned) is €5–10 cheaper and drives RI at genuine 5 V push-pull; Variant B's 2× BSS138 boards leave more spare shift channels for future taps. Identical firmware either way.
+
 ## Bonus readback candidate: the volume IC's control bus
 
 The audio block diagram (service manual Part-1) shows the master volume is set through **Q2001/IC401 — an NJW1328/R2A15118FP-class electronic-volume IC** driven by the front-panel µC. The µC→volume-IC control lines (a short serial bus) carry the exact volume setting on every change — sniffing **those** lines (divider-protected, 5 V TTL) may give absolute-volume readback more cheaply than decoding the VFD scan. Capture both buses in the same logic-analyser session and pick whichever decodes cleaner. Pins: audio block diagram + ASP schematic sections.
