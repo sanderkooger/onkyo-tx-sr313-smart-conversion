@@ -17,9 +17,9 @@ Per-line level treatment for the in-chassis build. Rule of thumb: ESP32 GPIOs ar
 
 **"2-way boosters" verdict:** yes, but only two lines truly need them — RI and the volume encoder — and a BSS138 4-channel bidirectional board (the €2–3 "logic level converter") covers both plus the IR and power-rail inputs. Everything one-way gets a divider; S/PDIF gets the HCT gate.
 
-## Shopping list — FINAL consolidated BOM (2026-12-15)
+## Shopping list — FINAL consolidated BOM (2026-12-15) — **Variant A: CHOSEN**
 
-Everything needed for the full build, including the SN74AHCT125N already on Sander's desk.
+Everything needed for the full build, including the SN74AHCT125N already on Sander's desk. Variant B (below) is archived as the no-AHCT125 alternative.
 
 ### A. Core
 
