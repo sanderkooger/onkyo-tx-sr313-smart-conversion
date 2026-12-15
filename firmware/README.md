@@ -52,9 +52,9 @@ Globals: `current_input`, `restore_input` (default = TV selector), `prior_power`
 | Entity | Source tier | Detail |
 |---|---|---|
 | `binary_sensor.avr_power` | T1 | Divider on switched main rail / `POFF` line (PSU schematic BAPS-0659) — exact ON/standby |
-| `sensor.avr_volume_db`, `sensor.avr_input`, `sensor.avr_listening_mode`, `binary_sensor.avr_mute` | T2 | Front-panel VFD display-bus sniff (logic-analyser RE; pins in service manual MPU section; precedents: ESPTimeCastVFD [20], jodoll/avbus_protocol [21]) |
+| `sensor.avr_volume_db`, `sensor.avr_input`, `sensor.avr_listening_mode`, `binary_sensor.avr_mute` | T2 | **Decided**: sniff `FL-DIN`/`FL-CLK`/`FL-STB` (3-wire serial into the M66005 VFD driver QT703, display board BADIS-0654, service manual Part-10 / PDF page 12) — divider-protected taps, decode the latched writes, segment map by known-state differencing |
+| front-panel key presses | T2b | KEY1/KEY2/KEY3 ladder lines (BADIS-0655, same schematic page) → ADC with high-impedance dividers; button→voltage map from ladder values (R711–R733) |
 | remote-press counters | T3 | IR-line tap keeps input/volume globals honest with manual use |
-| volume %, mute, power (alt.) | T4 | CEC `[gas]`/`[pow]` via the existing CoreELEC box (libcec) — experiment: does RIHD honour a third-party initiator? [22] |
 
 Volume: **Layer 1 = SendSpin software volume (instant, absolute, HA `volume_set`)** — the AVR master volume stays at a fixed reference. Layer 2 = front-panel **master-volume encoder injection** (digital quadrature on this family [19]) for physical volume changes. RI volume/mute codes are outbound-only and ignored by receivers [16][17]; no discrete IR volume codes exist on Onkyo [18]. See docs/research/volume-and-state.md.
 
