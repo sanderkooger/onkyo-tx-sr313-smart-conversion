@@ -17,25 +17,61 @@ Per-line level treatment for the in-chassis build. Rule of thumb: ESP32 GPIOs ar
 
 **"2-way boosters" verdict:** yes, but only two lines truly need them — RI and the volume encoder — and a BSS138 4-channel bidirectional board (the €2–3 "logic level converter") covers both plus the IR and power-rail inputs. Everything one-way gets a divider; S/PDIF gets the HCT gate.
 
-## Shopping list (parts beyond the devkit)
+## Shopping list — FINAL consolidated BOM (2026-12-15)
+
+Everything needed for the full build, including the SN74AHCT125N already on Sander's desk.
+
+### A. Core
+
+| Part | Qty | Purpose | ~€ | Have |
+|---|---|---|---|---|
+| ESP32-WROVER-**IE** devkit (PSRAM, IPEX antenna) | 1 | SendSpin player, all control, sniffing | 10–15 | ☐ |
+
+### B. Active — level handling
+
+| Part | Qty | Purpose | ~€ | Have |
+|---|---|---|---|---|
+| **SN74AHCT125N** (quad buffer, DIP-14) | 1 | Gate 1: S/PDIF buffer (3.3 V→5 V CMOS); Gate 2: RI driver at true 5 V (1 kΩ series — limits contention when the receiver relays RI traffic); gates 3–4 spare. OE pins → GND. DIP-14 socket recommended | — | ✓ on desk |
+| BSS138 4-ch bidirectional shifter board | 1 | Encoder A/B **inject + read** (2 channels used); HV side referenced to 5 V standby | 2 | ☐ |
+
+### C. Passives (signal conditioning)
+
+| Part | Qty | Purpose |
+|---|---|---|
+| Resistor kit: 1 k, 10 k, 20 k, 47 k, 100 k, 75 Ω | 1 kit | S/PDIF 75 Ω; RI 1 kΩ series; IR divider (10 k+20 k); rail divider (100 k+33 k, final value after measuring the rail); key-ladder dividers ×3 (100 k+47 k); VFD line dividers ×3 (10 k+20 k, final after capture) |
+| Coupling cap 0.1 µF (film/ceramic) | 1 | S/PDIF DC block |
+| 0.1 µF ceramics | 3 | decoupling (AHCT125 VCC, ESP 3.3 V, tap) |
+
+### D. Power conditioning (standby tap)
+
+| Part | Qty | Purpose |
+|---|---|---|
+| PTC polyfuse 500–750 mA | 1 | in series with the tap |
+| Electrolytic 470–1000 µF / 16 V | 1 | bulk at the tap (Wi-Fi TX peaks) |
+
+### E. Antenna & mounting
 
 | Part | Qty | Purpose | ~€ |
 |---|---|---|---|
-| ESP32-WROVER-**IE** devkit | 1 | player + control | 10–15 |
-| BSS138 4-ch bidirectional shifter board | 2 | RI, encoder A/B, IR in, rail in | 4 |
-| 74AHCT1G04 (single gate) | 2 (1 spare) | S/PDIF buffer, TTL-input at 5 V | 1 |
-| S/PDIF network: 75 Ω ×2, 0.1 µF coupling cap, (optional) pulse transformer | 1 set | coax output spec-compliance | 2–5 |
-| Resistor kit (10 k/20 k/47 k/100 k/1 k) | 1 | dividers, pull-ups, series protection | 3 |
-| PTC polyfuse 500–750 mA | 1 | standby-tap protection | 0.5 |
-| Electrolytic 470–1000 µF / 16 V + 0.1 µF ceramics | 1 + few | bulk/local decoupling at tap | 1.5 |
-| 2N2222 + base resistors | 2 | alternative RI driver (open-collector) | 0.5 |
-| IPEX/u.FL → antenna pigtail | 1 | 2.4 GHz out of the metal chassis | 2–4 |
-| Perma-proto/protoboard + header strips | 1 | mount everything, solder to loom taps | 2–3 |
-| Silicone hookup wire 26–30 AWG, heatshrink | 1 set | internal wiring | 3 |
-| Right-angle USB cable routed to a rear vent | 1 | first-flash access (afterwards: ESPHome OTA) | 2 |
-| **Logic analyser, 8-ch ≥ 24 MHz** (sigrok-compatible clone) + probes | 1 | **VFD capture + µC→volume-IC bus capture — required** | 8–12 |
+| IPEX/u.FL → external antenna pigtail | 1 | 2.4 GHz out of the metal chassis | 2–4 |
+| Perma-proto board + header strips | 1 | mount devkit, AHCT125, shifter, passives | 2–3 |
+| Silicone hookup wire 26–30 AWG + heatshrink | 1 set | internal wiring | 3 |
+| Standoffs / foam tape | 1 | chassis mounting, away from transformer/heatsink | 1 |
+| Right-angle USB cable to a rear vent | 1 | first flash; ESPHome OTA afterwards | 2 |
+| 3.5 mm mono plug + RCA plug (optional) | 1 ea | bench testing RI/coax without soldering direct | 1 |
 
-Total ≈ **€40–50** including the analyser (~€25 without).
+### F. Tools (one-time)
+
+| Tool | Purpose | ~€ |
+|---|---|---|
+| Logic analyser 8-ch ≥ 24 MHz (sigrok clone) + probes | **required**: VFD `FL-DIN/CLK/STB` capture + segment-map differencing session | 8–12 |
+| Multimeter | rail measurement, divider sizing, verification | (owned) |
+
+### G. Software (free)
+
+MA add-on ≥ 2.11.0b4 (beta channel), ESPHome ≥ 2026.3, Home Assistant.
+
+**Total spend: ≈ €35–45** including the logic analyser (AHCT125 excluded — already owned).
 
 ## Bonus readback candidate: the volume IC's control bus
 
