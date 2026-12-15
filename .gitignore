@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ESPHome / builds
+.esphome/
+secrets.yaml
+firmware/secrets.yaml
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Local environment / secrets — never commit
+.env
+*.token
