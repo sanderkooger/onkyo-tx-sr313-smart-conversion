@@ -18,3 +18,6 @@ firmware/secrets.yaml
 # Local environment / secrets — never commit
 .env
 *.token
+
+# Service manual: local-only (Onkyo copyright; not for redistribution)
+docs/manuals/onkyo-txsr313-family-service-manual.pdf
