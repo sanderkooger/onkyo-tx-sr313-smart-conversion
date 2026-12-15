@@ -29,6 +29,16 @@ Advisory round 2026-12-15. Two questions: (1) can volume be set to a specific le
 
 **Recommended sequence:** T1 + T3 + T2b at first bring-up (wires + dividers only), T2 next — three named taps (`FL-DIN`/`FL-CLK`/`FL-STB`) and a known-state differencing session to build the segment map. That yields exact volume/input/mode readback fully from inside the receiver. The volume-IC control-bus sniff (NJW1328/R2A15118FP, audio block diagram Part-1/ASP sections) remains the fallback candidate if the VFD decode drags.
 
+## Discrete power on/off — research result (2026-12-15)
+
+Question: do separate ON and OFF codes exist (hidden remote/IR codes), even though the remote only has a toggle?
+
+- **RemoteCentral's Onkyo library has "Power On"/"Power Off" pronto entries** — but they fail validation: the "Power On" frame decodes **bit-identical to the library's own CD-input frame** (both 15-bit Onkyo word 0x25DB, same device, within capture jitter), i.e. a mislabelled capture. The section itself carries the caveat "Discrete power does not exist for older units" [18 RC power-control page].
+- **The community IR databases show only a toggle.** irdb (Integra = Onkyo's sister brand, same IR space): NEC1/NEC2 device 210 (0xD2)/subdevice 109, function **POWER (toggle, fn 4)** — no discrete ON/OFF rows [16-adjacent database]. openinfrared's Integra/Onkyo sets likewise expose discrete codes only for the **12 V trigger** feature (TRIGGER A/B/C ON/OFF), not main power.
+- **RI family precedent:** discrete power DOES exist on the RI bus — TX-SR304: 0x1AE (off) / 0x1AF (on+input); TX-SR500E: 0x1AE/0x1AF; HT-R340: 0x1AE worked only per-input. The TX-SR313 table lacks them, and power codes were input-dependent on one family member — so the **RI scan on the real unit is the definitive test** (expect 0x1AE/0x1AF to work, possibly input-gated).
+
+**Design conclusion — we don't need discrete codes at all:** with T1 (rail) + T2 (VFD) state feedback, the toggle becomes deterministic. "Power on" = if rail says standby, send toggle, then *verify* the rail flipped (retry once after 2 s if not). "Power off" = mirror image. Discrete semantics through state verification, one code. The RI scan may still hand us a true discrete pair (0x1AE/0x1AF) as a bonus — take it if the scan finds it.
+
 ## Home Assistant exposure
 
 ESPHome entities fall out of the tiers: `binary_sensor.avr_power` (T1), `sensor.avr_volume_db`, `sensor.avr_input`, `sensor.avr_listening_mode`, `binary_sensor.avr_mute` (T2), remote-press counters (T3). Instant volume from HA/voice = Music Assistant player `volume_set` (Layer 1); physical volume nudges = encoder injection service (Layer 2). State readback means HA no longer guesses: automations can condition on real AVR state instead of the last commanded value.
