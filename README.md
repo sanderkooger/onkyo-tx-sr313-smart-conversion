@@ -64,4 +64,4 @@ The build involves working **inside a mains-powered appliance**. Unplug, dischar
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Original content: **MIT** — see [LICENSE](LICENSE). Scope and third-party notices: see [NOTICE](NOTICE) (manuals are Onkyo-copyright, excluded from the MIT grant; the service manual is linked, not hosted).

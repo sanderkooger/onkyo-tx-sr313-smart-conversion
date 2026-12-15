@@ -1,0 +1,28 @@
+NOTICE — licence scope and third-party material
+
+This repository contains two categories of content with different terms.
+
+1. MIT-licensed original work
+   All original content in this repository — firmware plans, design notes,
+   documentation, scripts and any source code written for this project — is
+   Copyright (c) 2026 Sander Kooger and is licensed under the MIT Licence
+   (see the LICENSE file at the repository root).
+
+2. Third-party material — NOT covered by the MIT licence
+   Files under docs/manuals/ are third-party documents:
+
+   - onkyo-tx-sr313-instruction-manual-en.pdf
+     © Onkyo Sound & Vision Corporation. All rights reserved.
+     Retrieved from Onkyo's own public download server; included here for
+     reference convenience. Its inclusion is not a licence grant and does
+     not transfer any Onkyo rights under this repository's MIT licence.
+
+   - The Onkyo TX-SR313 family *service manual* is deliberately NOT
+     distributed in this repository (Onkyo copyright; public mirrors
+     distribute it for personal use only). See docs/manuals/MANUALS.md
+     for the official and community sources where you can obtain your own
+     copy for private study.
+
+   All trademarks (Onkyo, ESPHome, Espressif, Music Assistant and others)
+   belong to their respective owners. This project is not affiliated with,
+   endorsed by, or connected to Onkyo.
