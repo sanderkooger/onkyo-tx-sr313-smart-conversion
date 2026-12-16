@@ -64,8 +64,14 @@ Everything needed for the full build, including the SN74AHCT125N already on Sand
 
 | Tool | Purpose | ~€ |
 |---|---|---|
-| Logic analyser 8-ch ≥ 24 MHz (sigrok clone) + probes | **required**: VFD `FL-DIN/CLK/STB` capture + segment-map differencing session | 8–12 |
+| Logic analyser 8-ch ≥ 24 MHz (sigrok clone) + probes | **required**: VFD `FL-DIN/CLK/STB` capture + segment-map differencing session. Inputs rated 0–5 V → clip probes directly onto the three display lines for the capture (no dividers needed for capture; dividers are for the permanent ESP taps). Runs with free sigrok/PulseView (fx2lafw driver). | 8–12 |
 | Multimeter | rail measurement, divider sizing, verification | (owned) |
+
+Analyser purchase options (sigrok/PulseView-compatible fx2 clones):
+
+- **AZ-Delivery direct, €13.99**: <https://www.az-delivery.de/products/saleae-logic-analyzer> (8ch/24 MHz, incl. USB + ribbon leads, free shipping ≥ €25)
+- Amazon.de (same AZ-Delivery unit): <https://www.amazon.de/dp/B07ZRTBGZ6>
+- BerryBase (SparkFun TOL-18627, €29.90): <https://www.berrybase.de/en/sparkfun-usb-logic-analyser-24mhz-8-channels>
 
 ### G. Software (free)
 
