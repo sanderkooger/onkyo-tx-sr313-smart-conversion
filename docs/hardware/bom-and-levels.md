@@ -69,8 +69,7 @@ Everything needed for the full build, including the SN74AHCT125N already on Sand
 
 Analyser purchase options (sigrok/PulseView-compatible fx2 clones):
 
-- **AZ-Delivery direct, €13.99**: <https://www.az-delivery.de/products/saleae-logic-analyzer> (8ch/24 MHz, incl. USB + ribbon leads, free shipping ≥ €25)
-- Amazon.de (same AZ-Delivery unit): <https://www.amazon.de/dp/B07ZRTBGZ6>
+- **Tinytronics LOGIC8, €9.75**: <https://www.tinytronics.nl/en/tools-and-mounting/measuring/oscilloscopes-and-logic-analyzers/logic-analyzer-8-channel-usb> (8ch/24 MHz, Saleae/sigrok/PulseView-compatible, incl. jumpers; SKU 000319, Eindhoven warehouse — AZ-Delivery DE/UK closed as of 2026-12)
 - BerryBase (SparkFun TOL-18627, €29.90): <https://www.berrybase.de/en/sparkfun-usb-logic-analyser-24mhz-8-channels>
 
 ### G. Software (free)
