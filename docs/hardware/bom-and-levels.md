@@ -57,7 +57,7 @@ Everything needed for the full build, including the SN74AHCT125N already on Sand
 | Perma-proto board + header strips | 1 | mount devkit, AHCT125, shifter, passives | 2–3 |
 | Silicone hookup wire 26–30 AWG + heatshrink | 1 set | internal wiring | 3 |
 | Standoffs / foam tape | 1 | chassis mounting, away from transformer/heatsink | 1 |
-| Right-angle USB cable to a rear vent | 1 | first flash; ESPHome OTA afterwards | 2 |
+| USB cable (µ-B, existing drawer cable — no purchase) | 1 | first flash; ESPHome OTA afterwards | 0 |
 | 3.5 mm mono plug + RCA plug (optional) | 1 ea | bench testing RI/coax without soldering direct | 1 |
 
 ### F. Tools (one-time)
@@ -95,7 +95,7 @@ Functionally identical; the two BSS138 boards take over RI, encoder, IR and rail
 | IPEX/u.FL → antenna pigtail | 1 | 2.4 GHz out of the metal chassis | 2–4 |
 | Perma-proto/protoboard + header strips | 1 | mount everything | 2–3 |
 | Silicone hookup wire 26–30 AWG, heatshrink | 1 set | internal wiring | 3 |
-| Right-angle USB cable routed to a rear vent | 1 | first flash, then OTA | 2 |
+| USB cable (existing drawer cable — no purchase) | 1 | first flash, then OTA | 0 |
 | Logic analyser 8-ch ≥ 24 MHz + probes | 1 | VFD capture — required | 8–12 |
 
 Total ≈ **€40–50** including the analyser.
